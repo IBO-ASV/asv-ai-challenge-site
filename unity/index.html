@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Unity で標準艇を走らせる | IBO ASV AI Challenge</title>
+  <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../handbook.css"><script src="../sidebar.js" defer></script></head>
+<body>
+<header>
+  <a class="brand" href="../index.html" aria-label="IBO ASV ホーム">IBO<span> / </span>ASV</a>
+  <nav aria-label="サイト内">
+    <a href="../index.html#events">競技種目</a>
+    <a href="../setup.html">環境構築</a>
+    <a href="../practice.html">はじめての航行</a>
+    <a href="../policy.html">操船コードを作る</a>
+    <a href="../submit.html">提出と結果確認</a>
+  </nav>
+</header>
+<div class="layout"><aside></aside><main class="guide" id="content">
+  <p class="crumb"><a href="../index.html">ホーム</a> ／ <a href="../practice.html">はじめての航行</a></p>
+  <h1>Unity で標準艇を走らせる</h1>
+  <p class="intro">普段の操船コードをそのまま使い、艇の運動を Unity の PhysX で計算できます。ここでは定点保持を例に、Linux Player を作り、標準艇の航跡を見るまでを説明します。</p>
+
+  <h2>Unity で試せる競技</h2>
+  <p>開発リポジトリの <a href="https://github.com/IBO-ASV/asv_ai_challenge/blob/8d81121ff6f3f33469d431e759bb64e65f026ad8/UNITY.md">main の対象版（8d81121）</a>は次の8種目に対応しています。</p>
+  <ul>
+    <li>航行・制御：<a href="../events/stationkeeping.html">定点保持</a>、<a href="../events/wayfinding.html">ウェイポイント航行</a>、<a href="../events/gnss_dropout.html">GNSS 欠損</a></li>
+    <li>作業・追従：<a href="../events/survey.html">深浅測量</a>、<a href="../events/delivery.html">物資輸送</a>、<a href="../events/inspection.html">洋上設備点検</a>、<a href="../events/rescue.html">漂流者救助</a>、<a href="../events/tracking.html">船舶追跡</a></li>
+  </ul>
+  <p>ブイ認識・ゲート航行・2 艇対戦には Gazebo（VRX）を使います。</p>
+
+  <h2>Linux Player をビルドする</h2>
+  <p><a href="../setup.html">環境構築</a>を済ませます。Unity で航行するときも、操船コードの実行には Docker と競技用イメージを使います。Ubuntu 上で Unity Hub から Unity Editor 2022.3.76f1 を用意し、ライセンスを有効にします。以下は Hub の既定のインストール先を使う例です。</p>
+  <pre><code>cd ~/asv_ai_challenge
+~/Unity/Hub/Editor/2022.3.76f1/Editor/Unity -batchmode -nographics -quit \
+  -projectPath "$PWD/unity" -executeMethod BuildTrial.Linux -logFile /tmp/asv-unity-build.log
+ls -l unity/Build/ASV.x86_64</code></pre>
+  <p>最後の行で実行ファイルを確認できたら準備完了です。生成されなかった場合は <code>/tmp/asv-unity-build.log</code> を確認してください。</p>
+
+  <h2>定点保持を走らせる</h2>
+  <pre><code>python3 challenge.py stationkeeping --backend unity --seed 1 \
+  --policy baseline.py --output runs/unity-practice-1</code></pre>
+  <p>対象版は画面を開かずにシミュレーションを進めます。再実行するときは新しい出力先を指定してください。</p>
+  <details><summary>追従カメラを備えた開発版で艇を見る</summary>
+  <p>画面表示に対応した版を使う場合は、その版の Player をビルドし直します。<code>python3 challenge.py --help</code> に <code>--headless</code> があれば、次のように実行できます。カメラが WAM-V を追い、オレンジ色の球が目標を示します。</p>
+  <pre><code>python3 challenge.py stationkeeping --backend unity --headless off --seed 1 \
+  --policy baseline.py --output runs/unity-practice-view</code></pre></details>
+
+  <h2>航跡と得点を読む</h2>
+  <pre><code>cat runs/unity-practice-1/result.json
+python3 replay.py runs/unity-practice-1/replay.jsonl runs/unity-practice-1/replay.html
+xdg-open runs/unity-practice-1/replay.html</code></pre>
+  <p>定点保持では、目標位置からの距離と方位のずれを時間平均した <code>score</code> が小さいほど好成績です。目標への接近と到着後の振れを、航跡と左右の推力から読み取れます。Player の診断ログは出力先の <code>unity-player.log</code> にあります。</p>
+  <p>Unity と VRX は船体の抵抗や接触の計算が異なるため、同じ操船コードとシードでも航跡や得点が変わります。制御の改善を比べるときはバックエンドとシードをそろえてください。順位もバックエンド別に集計されます。</p>
+</main></div><footer>IBO-ASV · ASV AI Challenge</footer></body></html>

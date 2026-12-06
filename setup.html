@@ -27,5 +27,6 @@ ls baseline.py challenge.py vendor/vrx/vrx_gz</code></pre>
 <p>2 つの Python ファイル名と VRX のフォルダーの中身が表示されれば成功です。<code>Repository not found</code> なら、ログインしたアカウントと招待を確認します。既に取得済みで VRX の中身だけが空なら、競技フォルダーで <code>git submodule update --init --recursive</code> を実行します。</p>
 <h2>4. シミュレータをダウンロードする</h2><pre><code>docker pull "$(python3 -c 'from challenge import SIM; print(SIM)')"</code></pre>
 <p>競技で指定されたバージョンを取得します。ダウンロードが完了して端末が入力待ちに戻ったら、次は標準艇を走らせます。</p>
+<p>Unity で走らせる場合は、続いて Linux Player をビルドします。<a href="unity/index.html">Unity で標準艇を走らせる →</a></p>
 <div class="guide-links"><a href="index.html">← ホーム</a><a class="cta" href="practice.html">はじめての航行 →</a></div></main></div>
 <footer>IBO-ASV · ASV AI Challenge</footer></body></html>

@@ -3,7 +3,7 @@
   const root = new URL('.', document.currentScript.src);
   const pages = [
     ['index.html', '競技トップ'], ['setup.html', '環境構築'],
-    ['practice.html', 'はじめての航行'], ['asv.html', '水上艇の操船'],
+    ['practice.html', 'はじめての航行'], ['unity/index.html', 'Unity で航行する'], ['asv.html', '水上艇の操船'],
     ['algorithms.html', '操船アルゴリズム'], ['nav2/index.html', 'Nav2 で航行する'],
     ['policy.html', '操船コードを作る'], ['submit.html', '提出と結果確認']
   ];

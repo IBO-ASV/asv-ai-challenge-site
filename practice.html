@@ -23,5 +23,6 @@ xdg-open runs/practice-1/replay.html</code></pre>
 <p>変更を保存したら同じ条件番号で再実行し、標準艇の点数と比較します。結果を残すため、実行ごとに新しい出力先を指定します。</p>
 <pre><code>python3 challenge.py stationkeeping --seed 1 --policy my_policy.py --output runs/my-first-run</code></pre>
 <details><summary>途中でエラーになったとき</summary><p><code>FileExistsError</code> は出力先が既にあるという意味です。<code>--output runs/practice-2</code> など未使用の名前で実行してください。シミュレータの起動状況は <code>runs/practice-1/simulator.log</code>、参加者コードのエラーは、生成されていれば同じフォルダーの <code>participant.log</code> で確認できます。フォルダー名は実際に指定した出力先に読み替えます。</p></details>
+<p>同じ標準艇の操船コードを Unity でも試せます。<a href="unity/index.html">Unity で標準艇を走らせる →</a></p>
 <div class="guide-links"><a href="setup.html">← 環境構築</a><a class="cta" href="policy.html">操船コードを作る →</a></div></main></div>
 <footer>IBO-ASV · ASV AI Challenge</footer></body></html>
