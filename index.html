@@ -1,15 +1,25 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="VRX と ROS 2 を使った無人水上艇の自律航行競技。競技種目、標準艇の航跡、採点結果を掲載。">
-<title>IBO ASV AI Challenge</title><link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><a class="brand" href="index.html" aria-label="IBO ASV ホーム">IBO<span> / </span>ASV</a><nav aria-label="サイト内"><a href="index.html#events">競技種目</a><a href="setup.html">環境構築</a><a href="practice.html">はじめての航行</a><a href="policy.html">操船コードを作る</a><a href="submit.html">提出と結果確認</a></nav></header>
-<main><section class="hero"><div><h1>ASV AI<br>Challenge<span>.</span></h1><p class="lead">無人水上艇の自律航行競技</p><p>ROS 2 と Gazebo 上で標準艇 WAM-V を操船し、同じ条件で認識・航行・制御の性能を競います。</p><a class="cta" href="setup.html">はじめての環境構築 →</a><p><a href="nav2/index.html">はじめての Nav2 ベースの航行 →</a></p></div>
-<figure><figcaption><strong>定点保持の航跡</strong><span>VRX / WAM-V</span></figcaption><canvas id="plot" width="720" height="410" aria-label="実際のシミュレーションで記録した標準艇の航跡"></canvas><div class="play"><button id="play" type="button">再生</button><input id="position" type="range" min="0" value="0" aria-label="リプレイ時刻"><output id="time"></output></div><p class="caption">目標を原点とする東・北座標（m）。十字は目標、橙の点は艇の位置です。</p></figure></section>
-<section id="events"><h2>競技種目</h2><div class="events">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASV AI Challenge | IBO ASV</title><meta name="description" content="無人水上艇 WAM-V の自律航行競技。環境構築、経由点航行、操船アルゴリズムの参加ガイド。">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="handbook.css"></head><body class="handbook">
+<a class="skip" href="#content">本文へ移動</a>
+<header class="mast"><a href="index.html" class="wordmark">IBO <b>/</b> ASV</a><span>競技・開発ガイド</span></header>
+<div class="layout"><aside><details open class="map"><summary>サイトマップ・目次</summary>
+<nav aria-label="サイトマップ"><strong>サイトマップ</strong><a href="index.html" aria-current="page">競技トップ</a>
+<a href="setup.html">環境構築</a>
+<a href="practice.html">はじめての航行</a>
+<a href="asv.html">水上艇の操船</a>
+<a href="algorithms.html">操船アルゴリズム</a>
+<a href="nav2/index.html">Nav2 で航行する</a>
+<a href="policy.html">操船コードを作る</a>
+<a href="submit.html">提出と結果確認</a></nav>
+<nav aria-label="ページ内目次"><strong>このページ</strong><a href="#entry">参加の手順</a>
+<a href="#track">標準艇の航跡</a>
+<a href="#events">競技種目</a>
+<a href="#score">採点結果</a></nav></details></aside>
+<main id="content"><section class="opening home-opening"><div><h1>ASV AI<br>Challenge<span>.</span></h1>
+<p class="tagline">無人水上艇の自律航行競技</p><p>Gazebo の水面に WAM-V を浮かべ、操船コードを書いて走らせます。航跡と得点から、艇の動きがどう変わったか確かめましょう。</p>
+<div class="actions"><a class="start" href="setup.html">環境構築から始める →</a><a href="algorithms.html">操船アルゴリズムを読む →</a></div></div><figure id="track"><figcaption><strong>定点保持の航跡</strong><span>VRX / WAM-V</span></figcaption><canvas aria-label="実際のシミュレーションで記録した標準艇の航跡" height="410" id="plot" width="720"></canvas><div class="play"><button id="play" type="button">再生</button><input aria-label="リプレイ時刻" id="position" min="0" type="range" value="0"/><output id="time"></output></div><p class="caption">目標を原点とする東・北座標（m）。十字は目標、橙の点は艇の位置です。</p></figure></section><section id="entry"><h2>参加の手順</h2><ol class="entry-list"><li><a href="setup.html">環境構築 →</a><p>Ubuntu の端末を開き、競技に必要な道具をそろえます。</p></li><li><a href="practice.html">はじめての航行 →</a><p>標準艇で定点保持を試し、航跡をブラウザで確認します。</p></li><li><a href="policy.html">操船コードを作る</a><p>自分の操船ルールを書き、標準艇と走りを比べます。<a href="policy.html#tuning">全 11 種目のアルゴリズム・調整例 →</a></p></li><li><a href="submit.html">提出と結果確認 →</a><p>操船コードを提出し、採点状況と結果を確認します。</p></li></ol><p><a href="asv.html">水上艇の操船を知る</a> ／ <a href="asv.html#readiness">大会開催準備のレビュー</a></p></section><section id="events"><h2>競技種目</h2><div class="events">
 <article><h3>定点保持</h3><p>風や波を受けながら、指定位置と方位を維持します。</p></article>
 <article><h3>ウェイポイント航行</h3><p>複数の目標姿勢に接近し、それぞれの最小誤差を競います。</p></article>
 <article><h3>ゲート航行</h3><p>ブイの間を決められた順序で通過し、連続通過で加点します。</p></article>
@@ -20,7 +30,11 @@
 <article><h3>GNSS 欠損</h3><p>測位が途切れる区間で IMU を使い、定点保持を続けます。</p></article>
 <article><h3>洋上設備点検</h3><p>3 か所の点検地点で艇の位置と方位を合わせ、各 4 秒間保持します。</p></article>
 <article><h3>漂流者救助</h3><p>漂流する仮想要救助者に接近して収容し、帰還地点へ搬送します。</p></article>
-<article><h3>船舶追跡</h3><p>航行中の仮想船の位置情報を使い、所定の相対位置を維持します。</p></article></div></section>
-<section id="score"><h2>標準艇の採点結果</h2><p>ブイ認識の公開練習 3 試行。VRX が計算した位置誤差は小さいほど高順位です。</p><table><thead><tr><th>チーム</th><th>シード 1</th><th>シード 2</th><th>シード 3</th><th>平均</th></tr></thead><tbody id="scores"></tbody></table></section>
-<section id="entry"><h2>はじめて参加する方へ</h2><p><a href="asv.html">自動車とどう違う？ 水上艇の操船</a> ／ <a href="asv.html#readiness">大会開催準備の独立レビュー</a></p><ol class="entry-list"><li><a href="setup.html">環境構築 →</a><p>Ubuntu の端末を開き、競技に必要な道具をそろえます。</p></li><li><a href="practice.html">はじめての航行 →</a><p>標準艇で定点保持を試し、航跡をブラウザで確認します。</p></li><li><a href="policy.html">操船コードを作る</a><p>自分の操船ルールを書き、標準艇と走りを比べます。<a href="policy.html#tuning">全 11 種目のアルゴリズム・調整例 →</a></p></li><li><a href="submit.html">提出と結果確認 →</a><p>操船コードを提出し、採点状況と結果を確認します。</p></li></ol></section>
-<p><a href="algorithms.html">操船アルゴリズムの変更範囲：関数の調整から研究用実装まで →</a></p></main><footer>IBO-ASV · ASV AI Challenge</footer><script src="demo.js"></script><script src="viewer.js"></script></body></html>
+<article><h3>船舶追跡</h3><p>航行中の仮想船の位置情報を使い、所定の相対位置を維持します。</p></article></div></section><section id="score"><h2>標準艇の採点結果</h2><p>ブイ認識の公開練習 3 試行。VRX が計算した位置誤差は小さいほど高順位です。</p><table><thead><tr><th>チーム</th><th>シード 1</th><th>シード 2</th><th>シード 3</th><th>平均</th></tr></thead><tbody id="scores"></tbody></table></section></main></div><footer>IBO-ASV · ASV AI Challenge</footer>
+<script>
+const map = document.querySelector('.map');
+const narrow = matchMedia('(max-width: 760px)');
+function fitMenu() { map.open = !narrow.matches; }
+fitMenu();
+narrow.addEventListener('change', fitMenu);
+</script><script src="demo.js"></script><script src="viewer.js"></script></body></html>
