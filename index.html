@@ -19,18 +19,18 @@
 <a href="#score">採点結果</a></nav></details></aside>
 <main id="content"><section class="opening home-opening"><div><h1>ASV AI<br>Challenge<span>.</span></h1>
 <p class="tagline">無人水上艇の自律航行競技</p><p>Gazebo の水面に WAM-V を浮かべ、操船コードを書いて走らせます。航跡と得点から、艇の動きがどう変わったか確かめましょう。</p>
-<div class="actions"><a class="start" href="setup.html">環境構築から始める →</a><a href="algorithms.html">操船アルゴリズムを読む →</a></div></div><figure id="track"><figcaption><strong>定点保持の航跡</strong><span>VRX / WAM-V</span></figcaption><canvas aria-label="実際のシミュレーションで記録した標準艇の航跡" height="410" id="plot" width="720"></canvas><div class="play"><button id="play" type="button">再生</button><input aria-label="リプレイ時刻" id="position" min="0" type="range" value="0"/><output id="time"></output></div><p class="caption">目標を原点とする東・北座標（m）。十字は目標、橙の点は艇の位置です。</p></figure></section><section id="entry"><h2>参加の手順</h2><ol class="entry-list"><li><a href="setup.html">環境構築 →</a><p>Ubuntu の端末を開き、競技に必要な道具をそろえます。</p></li><li><a href="practice.html">はじめての航行 →</a><p>標準艇で定点保持を試し、航跡をブラウザで確認します。</p></li><li><a href="policy.html">操船コードを作る</a><p>自分の操船ルールを書き、標準艇と走りを比べます。<a href="policy.html#tuning">全 11 種目のアルゴリズム・調整例 →</a></p></li><li><a href="submit.html">提出と結果確認 →</a><p>操船コードを提出し、採点状況と結果を確認します。</p></li></ol><p><a href="asv.html">水上艇の操船を知る</a> ／ <a href="asv.html#readiness">大会開催準備のレビュー</a></p></section><section id="events"><h2>競技種目</h2><div class="events">
-<article><h3>定点保持</h3><p>風や波を受けながら、指定位置と方位を維持します。</p></article>
-<article><h3>ウェイポイント航行</h3><p>複数の目標姿勢に接近し、それぞれの最小誤差を競います。</p></article>
-<article><h3>ゲート航行</h3><p>ブイの間を決められた順序で通過し、連続通過で加点します。</p></article>
-<article><h3>ブイ認識</h3><p>前方カメラと LiDAR 点群からブイの種別と緯度・経度を報告します。</p></article>
-<article><h3>2 艇対戦</h3><p>同じ水面を走る相手艇と、チェックポイントの通過数と完走時刻を競います。</p></article>
-<article><h3>深浅測量</h3><p>12 区画を航行し、模擬測深値から得た水深と調査範囲を評価します。</p></article>
-<article><h3>物資輸送</h3><p>積込・荷卸地点に着き、指定時間だけ留まって荷役を完了します。</p></article>
-<article><h3>GNSS 欠損</h3><p>測位が途切れる区間で IMU を使い、定点保持を続けます。</p></article>
-<article><h3>洋上設備点検</h3><p>3 か所の点検地点で艇の位置と方位を合わせ、各 4 秒間保持します。</p></article>
-<article><h3>漂流者救助</h3><p>漂流する仮想要救助者に接近して収容し、帰還地点へ搬送します。</p></article>
-<article><h3>船舶追跡</h3><p>航行中の仮想船の位置情報を使い、所定の相対位置を維持します。</p></article></div></section><section id="score"><h2>標準艇の採点結果</h2><p>ブイ認識の公開練習 3 試行。VRX が計算した位置誤差は小さいほど高順位です。</p><table><thead><tr><th>チーム</th><th>シード 1</th><th>シード 2</th><th>シード 3</th><th>平均</th></tr></thead><tbody id="scores"></tbody></table></section></main></div><footer>IBO-ASV · ASV AI Challenge</footer>
+<div class="actions"><a class="start" href="setup.html">環境構築から始める →</a></div></div><figure id="track"><figcaption><strong>定点保持の航跡</strong><span>VRX / WAM-V</span></figcaption><canvas aria-label="実際のシミュレーションで記録した標準艇の航跡" height="410" id="plot" width="720"></canvas><div class="play"><button id="play" type="button">再生</button><input aria-label="リプレイ時刻" id="position" min="0" type="range" value="0"/><output id="time"></output></div><p class="caption">目標を原点とする東・北座標（m）。十字は目標、橙の点は艇の位置です。</p></figure></section><section id="entry"><h2>参加の手順</h2><ol class="entry-list"><li><a href="setup.html">環境構築 →</a><p>Ubuntu の端末を開き、競技に必要な道具をそろえます。</p></li><li><a href="practice.html">はじめての航行 →</a><p>標準艇で定点保持を試し、航跡をブラウザで確認します。</p></li><li><a href="policy.html">操船コードを作る</a><p>自分の操船ルールを書き、標準艇と走りを比べます。<a href="policy.html#tuning">全 11 種目のアルゴリズム・調整例 →</a></p></li><li><a href="submit.html">提出と結果確認 →</a><p>操船コードを提出し、採点状況と結果を確認します。</p></li></ol><p><a href="asv.html">水上艇の操船を知る</a> ／ <a href="asv.html#readiness">大会開催準備のレビュー</a></p></section><section id="events"><h2>競技種目</h2><div class="events">
+<article><h3><a href="events/stationkeeping.html">定点保持 →</a></h3><p>風や波を受けながら、指定位置と方位を維持します。</p></article>
+<article><h3><a href="events/wayfinding.html">ウェイポイント航行 →</a></h3><p>複数の目標姿勢に接近し、それぞれの最小誤差を競います。</p></article>
+<article><h3><a href="events/navigation.html">ゲート航行 →</a></h3><p>ブイの間を決められた順序で通過し、連続通過で加点します。</p></article>
+<article><h3><a href="events/perception.html">ブイ認識 →</a></h3><p>前方カメラと LiDAR 点群からブイの種別と緯度・経度を報告します。</p></article>
+<article><h3><a href="events/regatta.html">2 艇対戦 →</a></h3><p>同じ水面を走る相手艇と、チェックポイントの通過数と完走時刻を競います。</p></article>
+<article><h3><a href="events/survey.html">深浅測量 →</a></h3><p>12 区画を航行し、模擬測深値から得た水深と調査範囲を評価します。</p></article>
+<article><h3><a href="events/delivery.html">物資輸送 →</a></h3><p>積込・荷卸地点に着き、指定時間だけ留まって荷役を完了します。</p></article>
+<article><h3><a href="events/gnss_dropout.html">GNSS 欠損 →</a></h3><p>測位が途切れる区間で IMU を使い、定点保持を続けます。</p></article>
+<article><h3><a href="events/inspection.html">洋上設備点検 →</a></h3><p>3 か所の点検地点で艇の位置と方位を合わせ、各 4 秒間保持します。</p></article>
+<article><h3><a href="events/rescue.html">漂流者救助 →</a></h3><p>漂流する仮想要救助者に接近して収容し、帰還地点へ搬送します。</p></article>
+<article><h3><a href="events/tracking.html">船舶追跡 →</a></h3><p>航行中の仮想船の位置情報を使い、所定の相対位置を維持します。</p></article></div></section><section id="score"><h2>標準艇の採点結果</h2><p>ブイ認識の公開練習 3 試行。VRX が計算した位置誤差は小さいほど高順位です。</p><table><thead><tr><th>チーム</th><th>シード 1</th><th>シード 2</th><th>シード 3</th><th>平均</th></tr></thead><tbody id="scores"></tbody></table></section></main></div><footer>IBO-ASV · ASV AI Challenge</footer>
 <script>
 const map = document.querySelector('.map');
 const narrow = matchMedia('(max-width: 760px)');

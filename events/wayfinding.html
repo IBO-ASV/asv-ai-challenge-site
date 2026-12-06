@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ウェイポイント航行 | IBO ASV</title><meta name="description" content="無人水上艇 WAM-V の自律航行競技。環境構築、経由点航行、操船アルゴリズムの参加ガイド。">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../handbook.css"></head><body class="handbook">
+<a class="skip" href="#content">本文へ移動</a>
+<header class="mast"><a href="../index.html" class="wordmark">IBO <b>/</b> ASV</a><span>競技・開発ガイド</span></header>
+<div class="layout"><aside><details open class="map"><summary>サイトマップ・目次</summary>
+<nav aria-label="サイトマップ"><strong>サイトマップ</strong><a href="../index.html">競技トップ</a>
+<a href="../setup.html">環境構築</a>
+<a href="../practice.html">はじめての航行</a>
+<a href="../asv.html">水上艇の操船</a>
+<a href="../algorithms.html">操船アルゴリズム</a>
+<a href="../nav2/index.html">Nav2 で航行する</a>
+<a href="../policy.html">操船コードを作る</a>
+<a href="../submit.html">提出と結果確認</a></nav>
+<nav aria-label="競技種目"><strong>競技種目</strong>
+<a href="stationkeeping.html">定点保持</a>
+<a href="wayfinding.html" aria-current="page">ウェイポイント航行</a>
+<a href="navigation.html">ゲート航行</a>
+<a href="perception.html">ブイ認識</a>
+<a href="regatta.html">2 艇対戦</a>
+<a href="survey.html">深浅測量</a>
+<a href="delivery.html">物資輸送</a>
+<a href="gnss_dropout.html">GNSS 欠損</a>
+<a href="inspection.html">洋上設備点検</a>
+<a href="rescue.html">漂流者救助</a>
+<a href="tracking.html">船舶追跡</a></nav></details></aside>
+<main id="content">
+<section class="opening article">
+  <a href="../index.html#events">← 競技種目一覧</a>
+  <h1>ウェイポイント航行</h1>
+  <p>複数の目標姿勢に接近し、それぞれの最小誤差を競います。</p>
+</section>
+<section><h2>何が得点になるか</h2><p>各経由点で最もよかった姿勢誤差を記録し、全地点の平均で評価します。小さいほど好成績です。</p></section>
+<section><h2>標準艇の動き</h2><p>標準艇はリスト順に航行し、次の点があれば現在の点まで 3 m 未満で目標を切り替えます。指定方位へ向き直る判定は 1.5 m 未満なので、途中の点では先に切り替わります。</p></section>
+<section><h2>最初に試す工夫</h2><p>中間点をかすめて旋回しているなら、距離と方位差の両方を切り替え条件にしてみます。最終地点まで進めたかも確認し、一地点に時間を使いすぎていないかを比べます。</p>
+  <a href="../policy.html#task-wayfinding">この種目のコード調整例を見る →</a>
+</section>
+<section><h2>標準艇で試す</h2>
+  <p><a href="../setup.html">環境構築</a>後、競技リポジトリの直下で実行します。再実行するときは別の出力先を指定してください。</p>
+  <pre><code>python3 challenge.py wayfinding --policy baseline.py --seed 1 --output runs/wayfinding-1
+cat runs/wayfinding-1/result.json</code></pre>
+</section>
+</main></div><footer>IBO-ASV · ASV AI Challenge</footer>
+<script>
+const map = document.querySelector('.map');
+const narrow = matchMedia('(max-width: 760px)');
+function fitMenu() { map.open = !narrow.matches; }
+fitMenu();
+narrow.addEventListener('change', fitMenu);
+</script></body></html>

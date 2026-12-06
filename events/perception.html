@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ブイ認識 | IBO ASV</title><meta name="description" content="無人水上艇 WAM-V の自律航行競技。環境構築、経由点航行、操船アルゴリズムの参加ガイド。">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../handbook.css"></head><body class="handbook">
+<a class="skip" href="#content">本文へ移動</a>
+<header class="mast"><a href="../index.html" class="wordmark">IBO <b>/</b> ASV</a><span>競技・開発ガイド</span></header>
+<div class="layout"><aside><details open class="map"><summary>サイトマップ・目次</summary>
+<nav aria-label="サイトマップ"><strong>サイトマップ</strong><a href="../index.html">競技トップ</a>
+<a href="../setup.html">環境構築</a>
+<a href="../practice.html">はじめての航行</a>
+<a href="../asv.html">水上艇の操船</a>
+<a href="../algorithms.html">操船アルゴリズム</a>
+<a href="../nav2/index.html">Nav2 で航行する</a>
+<a href="../policy.html">操船コードを作る</a>
+<a href="../submit.html">提出と結果確認</a></nav>
+<nav aria-label="競技種目"><strong>競技種目</strong>
+<a href="stationkeeping.html">定点保持</a>
+<a href="wayfinding.html">ウェイポイント航行</a>
+<a href="navigation.html">ゲート航行</a>
+<a href="perception.html" aria-current="page">ブイ認識</a>
+<a href="regatta.html">2 艇対戦</a>
+<a href="survey.html">深浅測量</a>
+<a href="delivery.html">物資輸送</a>
+<a href="gnss_dropout.html">GNSS 欠損</a>
+<a href="inspection.html">洋上設備点検</a>
+<a href="rescue.html">漂流者救助</a>
+<a href="tracking.html">船舶追跡</a></nav></details></aside>
+<main id="content">
+<section class="opening article">
+  <a href="../index.html#events">← 競技種目一覧</a>
+  <h1>ブイ認識</h1>
+  <p>前方カメラと LiDAR 点群からブイの種別と緯度・経度を報告します。</p>
+</section>
+<section><h2>何が得点になるか</h2><p>ブイの種別と推定した緯度・経度を報告します。VRX が対象ごとの位置誤差を評価し、平均誤差が小さいほど好成績です。</p></section>
+<section><h2>標準艇の動き</h2><p>前方画像で赤・緑の画素を探し、横幅から距離、画像内の左右位置から方角を見積もります。各色の報告は一度です。標準コードで検出する色は赤と緑です。</p></section>
+<section><h2>最初に試す工夫</h2><p>黒ブイを追加するなら、暗さに加えて候補領域の幅と形も調べます。リプレイ画像で波の影を拾っていないかを確かめ、同じシードで位置誤差を比べます。</p>
+  <a href="../policy.html#task-perception">この種目のコード調整例を見る →</a>
+</section>
+<section><h2>標準艇で試す</h2>
+  <p><a href="../setup.html">環境構築</a>後、競技リポジトリの直下で実行します。再実行するときは別の出力先を指定してください。</p>
+  <pre><code>python3 challenge.py perception --policy baseline.py --seed 1 --output runs/perception-1
+cat runs/perception-1/result.json</code></pre>
+</section>
+</main></div><footer>IBO-ASV · ASV AI Challenge</footer>
+<script>
+const map = document.querySelector('.map');
+const narrow = matchMedia('(max-width: 760px)');
+function fitMenu() { map.open = !narrow.matches; }
+fitMenu();
+narrow.addEventListener('change', fitMenu);
+</script></body></html>
