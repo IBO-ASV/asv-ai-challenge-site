@@ -6,7 +6,14 @@
 .layout {max-width:1430px;margin:auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(2rem,5vw,6rem);padding:0 clamp(1rem,4vw,4rem)}
 .layout aside {border-right:1px solid #cfdbd3}
 .map {position:sticky;top:0;max-height:100vh;overflow:auto;padding:2rem 1rem 2rem 0}
-.map summary {display:none}
+.map summary {display:list-item;cursor:pointer;font-weight:650}
+.map > summary {margin-bottom:.75rem}
+.map > strong {display:block;margin-top:1rem}
+.map details {margin:1rem .65rem}
+.map details > nav {margin-top:.4rem}
+.layout:has(> aside > .map:not([open])) {grid-template-columns:5rem minmax(0,1fr)}
+.layout > main.guide {min-width:0;width:100%;padding-inline:0}
+.map summary:focus-visible {outline:3px solid #bf6825;outline-offset:2px}
 .map nav {display:grid;gap:.12rem}
 .map nav+nav {margin-top:2rem}
 .map strong {margin:0 .65rem .6rem;font-size:.76rem;color:#526b67;letter-spacing:.08em}
