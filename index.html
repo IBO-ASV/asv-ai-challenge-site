@@ -7,7 +7,7 @@
 </head>
 <body>
 <header><a class="brand" href="index.html" aria-label="IBO ASV ホーム">IBO<span> / </span>ASV</a><nav aria-label="サイト内"><a href="index.html#events">競技種目</a><a href="setup.html">環境構築</a><a href="practice.html">はじめての航行</a><a href="policy.html">操船コードを作る</a><a href="submit.html">提出と結果確認</a></nav></header>
-<main><section class="hero"><div><h1>ASV AI<br>Challenge<span>.</span></h1><p class="lead">無人水上艇の自律航行競技</p><p>ROS 2 と Gazebo 上で標準艇 WAM-V を操船し、同じ条件で認識・航行・制御の性能を競います。</p><a class="cta" href="setup.html">はじめての環境構築 →</a></div>
+<main><section class="hero"><div><h1>ASV AI<br>Challenge<span>.</span></h1><p class="lead">無人水上艇の自律航行競技</p><p>ROS 2 と Gazebo 上で標準艇 WAM-V を操船し、同じ条件で認識・航行・制御の性能を競います。</p><a class="cta" href="setup.html">はじめての環境構築 →</a><p><a href="nav2/index.html">はじめての Nav2 ベースの航行 →</a></p></div>
 <figure><figcaption><strong>定点保持の航跡</strong><span>VRX / WAM-V</span></figcaption><canvas id="plot" width="720" height="410" aria-label="実際のシミュレーションで記録した標準艇の航跡"></canvas><div class="play"><button id="play" type="button">再生</button><input id="position" type="range" min="0" value="0" aria-label="リプレイ時刻"><output id="time"></output></div><p class="caption">目標を原点とする東・北座標（m）。十字は目標、橙の点は艇の位置です。</p></figure></section>
 <section id="events"><h2>競技種目</h2><div class="events">
 <article><h3>定点保持</h3><p>風や波を受けながら、指定位置と方位を維持します。</p></article>

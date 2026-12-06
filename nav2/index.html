@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>はじめての Nav2 ベースの航行 | IBO ASV AI Challenge</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html" aria-label="IBO ASV ホーム">IBO<span> / </span>ASV</a>
+  <nav aria-label="サイト内">
+    <a href="../index.html#events">競技種目</a>
+    <a href="../setup.html">環境構築</a>
+    <a href="../practice.html">はじめての航行</a>
+    <a href="../policy.html">操船コードを作る</a>
+    <a href="../submit.html">提出と結果確認</a>
+  </nav>
+</header>
+<main class="guide">
+  <p class="crumb"><a href="../index.html">ホーム</a> ／ <a href="../algorithms.html">操船アルゴリズム</a></p>
+  <h1>はじめての Nav2 ベースの航行</h1>
+  <p class="intro">ウェイポイント航行（wayfinding）で、Nav2 が作った経路を標準艇 WAM-V に追わせます。Smac 2D が経路を作り、Regulated Pure Pursuit が追従に必要な前進速度と旋回速度を計算します。</p>
+  <h2>1. Nav2 のイメージを作る</h2>
+  <p><a href="../setup.html">環境構築</a>を済ませ、Nav2 を含む版の開発リポジトリの直下で実行します。公開済みの <a href="https://github.com/IBO-ASV/asv_ai_challenge/tree/codex/nav2-entry"><code>codex/nav2-entry</code></a> ブランチでも試せます。</p>
+  <pre><code>docker build -t ibo-nav2-smac-rpp -f ros2/Dockerfile \
+  --build-arg ASV_ROS_POLICY=/opt/ibo/nav2_controller.py \
+  --build-arg ASV_NAV2_OVERRIDES=/opt/ibo/nav2_overrides_smac_rpp.yaml .</code></pre>
+  <p><code>/opt/ibo/</code> はイメージ内の場所です。設定ファイルの編集元は <code>ros2/nav2/config/nav2_overrides_smac_rpp.yaml</code> です。<code>codex/nav2-entry</code> では <code>ros2/nav2_overrides_smac_rpp.yaml</code> にあります。</p>
+  <h2>2. ウェイポイント航行を走らせる</h2>
+  <pre><code>python3 challenge.py wayfinding --seed 1 --headless off \
+  --controller-image ibo-nav2-smac-rpp --output runs/nav2-wayfinding-1</code></pre>
+  <p>Gazebo を開いて艇の動きを見ます。画面が不要な環境では <code>--headless on</code> を指定できます。<code>codex/nav2-entry</code> では <code>--headless off</code> を外して画面なしで実行します。この版では、遠い経由点が計画範囲の外に出ると、そこで経路生成が止まります。実行ごとに新しい出力先を指定します。</p>
+  <h2>3. 計画経路と実際の航跡を見る</h2>
+  <pre><code>cat runs/nav2-wayfinding-1/result.json
+python3 replay.py runs/nav2-wayfinding-1/replay.jsonl runs/nav2-wayfinding-1/replay.html
+xdg-open runs/nav2-wayfinding-1/replay.html</code></pre>
+  <p>航跡を見て、艇がどこで目標に向き直るかを確かめます。追従を調整するなら、まず設定の <code>desired_linear_vel</code> を変え、イメージを再ビルドして同じシードで比べます。同梱の設定は障害物の観測を使わないため、経路計画と追従の確認に向いています。</p>
+</main>
+<footer>IBO-ASV · ASV AI Challenge</footer>
+</body>
+</html>

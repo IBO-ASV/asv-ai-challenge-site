@@ -23,6 +23,7 @@ python3 -m http.server 8000
 | `practice.html` | 定点保持の初回実行 |
 | `policy.html` | 操船コードの作成と種目別の調整例 |
 | `algorithms.html` | 操船アルゴリズムの変更範囲 |
+| `nav2/index.html` | はじめての Nav2 ベースの航行 |
 | `submit.html` | コード提出と結果確認の手順 |
 | `asv.html` | 水上艇の操船と大会開催準備の解説 |
 
